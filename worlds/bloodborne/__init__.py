@@ -93,11 +93,36 @@ class BloodborneWorld(World):
         # Create Game Regions
         regions: dict[str, Region] = {"Menu": self.create_region("Menu", {})}
         regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
-            
+            "Hunter's Dream",
+            "Central Yharnam",
+            "Old Yharnam",
+            "Cathedral Ward",
+            "Upper Cathedral Ward",
+            "Hemwick Charnel Lane",
+            "Cainhurst Castle",
+            "Abandoned Old Workshop",
+            "Nightmare of Mensis",
+            "Forbidden Woods",
+            "Yahar'Gul, Unseen Village",
+            "Byrgenwerth",
+            "Nightmare Frontier",
         ]})
         
         # Create DLC regions only if option is selected
         if self.options.enable_dlc:
             regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
-                
+                "The Hunter's Nightmare",
+                "Research Hall",
+                "Fishing Hamlet",
             ]})
+            
+        # Connect Regions
+        def create_connection(from_region: str, to_region: str):
+            connection = Entrance(self.player, f"Go To {to_region}", regions[from_region])
+            regions[from_region].exits.append(connection)
+            connection.connect(regions[to_region])
+            
+        regions["Menu"].exits.append(Entrance(self.player, "New Game", regions["Menu"]))
+        self.multiworld.get_entrance("New Game", self.player).connect(regions["Central Yharnam"])
+        
+        create_connection("Central Yharnam", "Hunter's Dream")
