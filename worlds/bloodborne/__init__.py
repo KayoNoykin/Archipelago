@@ -25,9 +25,7 @@ from worlds.generic.Rules import CollectionRule, ItemRule, add_item_rule, add_ru
 # from .Locations import (
     
 # )
-# from .Options import(
-    
-# )
+from .Options import BloodborneOptions, option_groups
 
 # class BloodborneWeb(WebWorld):
     
@@ -37,4 +35,19 @@ class BloodborneWorld(World):
     """
     
     game = "Bloodborne"
+    options: BloodborneOptions
+    options_dataclass = BloodborneOptions
+    web = BloodborneWeb()
+    # baseid = ???
+    # item_name_to_id = {data.name: data.ap_code for data in item_dictionary.values() if data.ap_code is not None}
+    # location_name_to_id = {}
+    # location_name_groups = location_name_groups
+    # item_name_groups = item_name_groups
+    # location_descriptions = location_descriptions
+    # item_descriptions = item_descriptions
     
+    all_excluded_locations: set[str] = set()
+    
+    def __init__(self, multiworld: MultiWorld, player: int):
+        super().__init__(multiworld, player)
+        self.all_excluded_locations = set()
