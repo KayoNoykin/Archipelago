@@ -19,12 +19,25 @@ from BaseClasses import (
 from worlds.AutoWorld import WebWorld, World
 from worlds.generic.Rules import CollectionRule, ItemRule, add_item_rule, add_rule
 
-# from .Items import (
-    
-# )
-# from .Locations import (
-    
-# )
+# check these imports later
+from .Items import (
+    BloodborneItem,
+    BlooborneItemCategory,
+    BloodborneItemData,
+    filler_item_names,
+    item_descriptions,
+    item_dictionary,
+    item_name_groups,
+    region_lock_dictionary,
+)
+from .Locations import (
+    BloodborneLocation,
+    BloodborneLocationData,
+    location_descriptions,
+    location_dictionary,
+    location_name_groups,
+    location_tables,
+)
 from .Options import BloodborneOptions, option_groups
 
 # class BloodborneWeb(WebWorld):
@@ -51,3 +64,20 @@ class BloodborneWorld(World):
     def __init__(self, multiworld: MultiWorld, player: int):
         super().__init__(multiworld, player)
         self.all_excluded_locations = set()
+    
+    def generate_early(self) -> None:
+        self.created_regions = set()
+        self.all_excluded_locations.update(self.options.exclude_locations.value)
+        
+    def create_regions(self) -> None:
+        # Create Game Regions
+        regions: dict[str, Region] = {"Menu": self.create_region("Menu", {})}
+        regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
+            
+        ]})
+        
+        # Create DLC regions only if option is selected
+        if self.options.dlc_option == 1:
+            regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
+                
+            ]})
