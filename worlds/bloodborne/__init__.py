@@ -52,12 +52,17 @@ class BloodborneWorld(World):
     options_dataclass = BloodborneOptions
     web = BloodborneWeb()
     # baseid = ???
-    # item_name_to_id = {data.name: data.ap_code for data in item_dictionary.values() if data.ap_code is not None}
-    # location_name_to_id = {}
-    # location_name_groups = location_name_groups
-    # item_name_groups = item_name_groups
-    # location_descriptions = location_descriptions
-    # item_descriptions = item_descriptions
+    item_name_to_id = {data.name: data.ap_code for data in item_dictionary.values() if data.ap_code is not None}
+    location_name_to_id = {
+        location.name: location.ap_code
+        for locations in location_tables.values()
+        for location in locations
+        if location.ap_code is not None
+    }
+    location_name_groups = location_name_groups
+    item_name_groups = item_name_groups
+    location_descriptions = location_descriptions
+    item_descriptions = item_descriptions
     
     all_excluded_locations: set[str] = set()
     
