@@ -82,7 +82,7 @@ class BloodborneWorld(World):
         ]})
         
         # Create DLC regions only if option is selected
-        if self.options.dlc_option == 1:
+        if self.options.enable_dlc:
             regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
                 
             ]})
