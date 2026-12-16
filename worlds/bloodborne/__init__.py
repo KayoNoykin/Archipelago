@@ -11,7 +11,7 @@ from BaseClasses import (
     ItemClassification,
     Location,
     LocationProgressType,
-    Multiworld,
+    MultiWorld,
     Region,
     Tutorial,
 )
