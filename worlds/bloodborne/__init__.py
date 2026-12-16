@@ -40,7 +40,22 @@ from .Locations import (
 )
 from .Options import BloodborneOptions, option_groups
 
-# class BloodborneWeb(WebWorld):
+class BloodborneWeb(WebWorld):
+    bug_report_page = "replace with bug report page"
+    theme = "dirt"
+    setup_en = Tutorial(
+        "Multiworld Setup Guide",
+        "A guide to setting up the Archipelago Bloodborne Randomizer",
+        "English",
+        "setup_en.md",
+        "setup/en",
+        ["Kayo"]
+    )
+    
+    tutorials = [setup_en]
+    option_groups = option_groups
+    item_descriptions = item_descriptions
+    rich_text_options_doc = True
     
 class BloodborneWorld(World):
     """
