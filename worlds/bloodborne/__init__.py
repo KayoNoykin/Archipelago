@@ -91,6 +91,7 @@ class BloodborneWorld(World):
         
     def create_regions(self) -> None:
         # Create Game Regions
+        ## adding iosefkas clinic for now as seperate region
         regions: dict[str, Region] = {"Menu": self.create_region("Menu", {})}
         regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
             "Hunter's Dream",
@@ -106,10 +107,13 @@ class BloodborneWorld(World):
             "Yahar'Gul, Unseen Village",
             "Byrgenwerth",
             "Nightmare Frontier",
+            "Iosefka's Clinic",
+            # Hypogean Gaol will need more complicated logic
+            "Hypogean Gaol"
         ]})
         
         # Create DLC regions only if option is selected
-        if self.options.enable_dlc:
+        if self.options.include_dlc:
             regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
                 "The Hunter's Nightmare",
                 "Research Hall",
@@ -126,3 +130,22 @@ class BloodborneWorld(World):
         self.multiworld.get_entrance("New Game", self.player).connect(regions["Central Yharnam"])
         
         create_connection("Central Yharnam", "Hunter's Dream")
+        create_connection("Central Yharnam", "Cathedral Ward")
+
+        create_connection("Cathedral Ward", "Forbidden Woods")
+        create_connection("Cathedral Ward", "Abandoned Old Workshop")
+        create_connection("Cathedral Ward", "Hemwick Charnel Lane")
+        
+        create_connection("Hemwick Charnel Lane", "Cainhurst Castle")
+        
+        create_connection("Forbidden Woods", "Byrgenwerth")
+        
+        #Other connections i am not sure yet 
+
+        # DLC Connections
+        if self.options.include_dlc:
+            create_connection("Cathedral Ward", "The Hunter's Nightmare")
+            
+            create_connection("The Hunter's Nightmare", "Research Hall")
+            
+            create_connection("Research Hall", "Fishing Hamlet")
