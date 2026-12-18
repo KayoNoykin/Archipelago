@@ -61,4 +61,69 @@ class BloodborneLocationData:
     dlc: bool = False
     """Whether this location is only accessible if the DLC is enabled"""
     
+    npc: bool = False
+    """Whether this item is contingent on following an NPC's quest."""
     
+    prominent: bool = False
+    """Whether this is one of few particularly prominent places for items to appear.
+
+    This is a small number of locations (boss drops and progression locations)
+    intended to be set as priority locations for players who don't want a lot of
+    mandatory checks.
+
+    For bosses with multiple drops, only one should be marked prominent.
+    """
+    
+    progression: bool = False
+    """Whether this location normally contains an item that blocks forward progress."""
+    
+    boss: bool = False
+    """Whether this location is a reward for defeating a boss."""
+    
+    drop: bool = False
+    """Whether this is an item dropped by a non-boss enemy."""
+    
+    hostile_npc: bool = False
+    """Whether this location is dropped by a hostile NPC.
+    
+    In the case of bloodborne, this refers to hostile hunters.
+    """
+    
+    lizard: bool = False #rename this to whatever the fuck they are called in bloodborne
+    """Whether this location is dropped by a PLACEHOLDER"""
+    
+    shop: bool = False
+    """Whether this location can appear in a shop."""
+    
+    conditional: bool = False
+    """Whether this location is conditional on a progression item.
+
+    This is used to track locations that won't become available until an unknown amount of time into
+    the run, and as such shouldn't have "similar to the base game" items placed in them.
+    """
+    
+    hidden: bool = False
+    """Whether this location is particularly tricky to find.
+
+    This is for players without an encyclopedic knowledge of DS3 who don't want to get stuck looking
+    for an illusory wall or one random mob with a guaranteed drop.
+    """
+    
+    @property
+    def is_event(self) -> bool:
+        """Whether this location represents an event rather than a specific item pickup"""
+        return self.default_item_name is None
+    
+    def __post_init__(self):
+        if not self.is_event:
+            self.ap_code = self.ap_code or BloodborneLocationData.__location_id
+            BloodborneLocationData.__location_id += 1
+        if self.hostile_npc or self.lizard: self.drop = True
+        
+    def location_groups(self) -> List[str]:
+        """The names of location groups this location should appear in.
+        
+        This is computed from the properties assigned to thsi location."""
+        names = []
+        if self.prominent: names.append("Prominent")
+        
