@@ -1,6 +1,6 @@
 #define classes for BloodborneLocationData and BloodborneLocation, then list every location in the game (fun)
 from dataclasses import dataclass, field
-from typing import ClassVar, cast
+from typing import ClassVar, cast, Optional, Dict, List, Set
 from enum import Enum, auto
 
 from BaseClasses import ItemClassification, Location, Region
@@ -127,3 +127,16 @@ class BloodborneLocationData:
         names = []
         if self.prominent: names.append("Prominent")
         
+    
+class BloodborneLocation(Location):
+    game: str = "Bloodborne"
+    data: BloodborneLocationData
+    
+    def __init__(
+            self,
+            player: int,
+            data: BloodborneLocationData,
+            parent: Optional[Region] = None,
+            event: bool = False):
+        super().__init__(player, data.name, None if event else data.ap_code, parent)
+        self.data = data
