@@ -143,7 +143,11 @@ class BloodborneWorld(World):
         
         create_connection("Forbidden Woods", "Byrgenwerth")
         
-        #Other connections i am not sure yet 
+        #Other connections i am not sure yet
+
+        create_connection("Abandoned Old Workshop", "Upper Cathedral Ward")
+
+        create_connection("Lecture Hall - Second Floor" , "Lecture Hall - First Floor")
 
         # DLC Connections
         if self.options.include_dlc:
