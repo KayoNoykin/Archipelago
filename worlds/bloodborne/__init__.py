@@ -28,7 +28,6 @@ from .Items import (
     item_descriptions,
     item_dictionary,
     item_name_groups,
-    region_lock_dictionary,
 )
 from .Locations import (
     BloodborneLocation,
