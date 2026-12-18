@@ -91,7 +91,7 @@ class BloodborneWorld(World):
         
     def create_regions(self) -> None:
         # Create Game Regions
-        ## adding iosefkas clinic for now as seperate region
+        ## adding Iosefkas clinic for now as seperate region
         regions: dict[str, Region] = {"Menu": self.create_region("Menu", {})}
         regions.update({region_name: self.create_region(region_name, location_tables[region_name]) for region_name in [
             "Hunter's Dream",
@@ -109,7 +109,10 @@ class BloodborneWorld(World):
             "Nightmare Frontier",
             "Iosefka's Clinic",
             # Hypogean Gaol will need more complicated logic
-            "Hypogean Gaol"
+            "Hypogean Gaol",
+            "Hunter's Dream - Burning",
+            "Lecture Hall - First Floor",
+            "Lecture Hall - Second Floor",
         ]})
         
         # Create DLC regions only if option is selected
