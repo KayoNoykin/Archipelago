@@ -110,7 +110,6 @@ class BloodborneWorld(World):
             "Iosefka's Clinic",
             # Hypogean Gaol will need more complicated logic
             "Hypogean Gaol",
-            "Hunter's Dream - Burning",
             "Lecture Hall - First Floor",
             "Lecture Hall - Second Floor",
         ]})
@@ -142,6 +141,7 @@ class BloodborneWorld(World):
         create_connection("Hemwick Charnel Lane", "Cainhurst Castle")
         
         create_connection("Forbidden Woods", "Byrgenwerth")
+        create_connection("Forbidden Woods", "Iosefka's Clinic")
         
         #Other connections i am not sure yet
 
