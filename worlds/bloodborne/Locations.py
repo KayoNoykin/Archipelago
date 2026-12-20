@@ -125,6 +125,11 @@ class BloodborneLocationData:
         This is computed from the properties assigned to thsi location."""
         names = []
         if self.prominent: names.append("Prominent")
+        if self.progression: names.append("Progression")
+        if self.boss: names.append("Boss Rewards")
+        if self.hostile_npc: names.append("Hostile NPC Rewards")
+        if self.npc: names.append("Friendly NPC Rewards")
+        if self.hidden: names.append("Hidden")
         #UNFINISHED
         
         default_item = item_dictionary[cast(str, self.default_item_name)]
