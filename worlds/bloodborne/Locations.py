@@ -5,7 +5,6 @@ from enum import Enum, auto
 
 from BaseClasses import ItemClassification, Location, Region
 
-from .Options import BloodborneOptions, IncludeDLC
 from .Items import BloodborneItemCategory, item_dictionary
 
 @dataclass
@@ -126,7 +125,10 @@ class BloodborneLocationData:
         This is computed from the properties assigned to thsi location."""
         names = []
         if self.prominent: names.append("Prominent")
+        #UNFINISHED
         
+        default_item = item_dictionary[cast(str, self.default_item_name)]
+        #VERY UNFINISHED - somewhat dependant on items.py
     
 class BloodborneLocation(Location):
     game: str = "Bloodborne"
@@ -140,3 +142,6 @@ class BloodborneLocation(Location):
             event: bool = False):
         super().__init__(player, data.name, None if event else data.ap_code, parent)
         self.data = data
+        
+#below this we list all the locations :)
+location_tables: Dict[str, List[BloodborneLocationData]] = {}
