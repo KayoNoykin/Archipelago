@@ -88,8 +88,8 @@ class BloodborneLocationData:
     In the case of bloodborne, this refers to hostile hunters.
     """
     
-    lizard: bool = False #rename this to whatever the fuck they are called in bloodborne
-    """Whether this location is dropped by a PLACEHOLDER"""
+    wandering_madness: bool = False
+    """Whether this location is dropped by a wandering wandering_madness"""
     
     shop: bool = False
     """Whether this location can appear in a shop."""
@@ -117,7 +117,7 @@ class BloodborneLocationData:
         if not self.is_event:
             self.ap_code = self.ap_code or BloodborneLocationData.__location_id
             BloodborneLocationData.__location_id += 1
-        if self.hostile_npc or self.lizard: self.drop = True
+        if self.hostile_npc or self.wandering_madness: self.drop = True
         
     def location_groups(self) -> List[str]:
         """The names of location groups this location should appear in.
@@ -129,8 +129,9 @@ class BloodborneLocationData:
         if self.boss: names.append("Boss Rewards")
         if self.hostile_npc: names.append("Hostile NPC Rewards")
         if self.npc: names.append("Friendly NPC Rewards")
+        if self.wandering_madness: names.append("Wandering Madness")
         if self.hidden: names.append("Hidden")
-        #UNFINISHED
+        # POTENTIALLY? UNFINISHED PROB FINE FOR NOW
         
         default_item = item_dictionary[cast(str, self.default_item_name)]
         #VERY UNFINISHED - somewhat dependant on items.py
