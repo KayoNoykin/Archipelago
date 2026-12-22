@@ -30,25 +30,26 @@ class IncludeDLC(Toggle):
     """
     display_name = "Include DLC"
 
-class IncludeDLCWeapons(DefaultOnToggle):
-    """Add DLC weapons and hunters tools to the item pool
+# Below options may be kept - for now have them always on
+# class IncludeDLCWeapons(DefaultOnToggle):
+#     """Add DLC weapons and hunters tools to the item pool
     
-    Filler items will be replaced
-    """
-    display_name = "Include DLC Weapons"
+#     Filler items will be replaced
+#     """
+#     display_name = "Include DLC Weapons"
     
-class IncludeDLCArmor(DefaultOnToggle):
-    """Add DLC armor to the item pool
+# class IncludeDLCArmor(DefaultOnToggle):
+#     """Add DLC armor to the item pool
     
-    Filler items will be replaced
-    """
-    display_name = "Include DLC Armor"
+#     Filler items will be replaced
+#     """
+#     display_name = "Include DLC Armor"
     
 ## Item & Location
 
 class BloodborneExcludeLocations(ExcludeLocations):
     """Prevent these locations from having an important item."""
-    default = {}
+    default = frozenset({"Hidden"})
 
 
 class ExcludedLocationBehaviorOption(Choice):
@@ -96,8 +97,8 @@ class BloodborneOptions(PerGameCommonOptions):
     # Game Options
     
     include_dlc: IncludeDLC
-    include_dlc_weapons: IncludeDLCWeapons
-    include_dlc_armor: IncludeDLCArmor
+    # include_dlc_weapons: IncludeDLCWeapons
+    # include_dlc_armor: IncludeDLCArmor
     
     # Item & Location
     exclude_locations: BloodborneExcludeLocations
