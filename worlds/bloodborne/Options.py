@@ -44,6 +44,13 @@ class IncludeDLC(Toggle):
 #     Filler items will be replaced
 #     """
 #     display_name = "Include DLC Armor"
+
+class IncludeWeaponVariants(Toggle):
+    """Add Lost and Uncanny weapon variants to the item pool
+    
+    Filler items will be replaced
+    """
+    display_name = "Include Weapon Variants"
     
 ## Item & Location
 
@@ -99,6 +106,7 @@ class BloodborneOptions(PerGameCommonOptions):
     include_dlc: IncludeDLC
     # include_dlc_weapons: IncludeDLCWeapons
     # include_dlc_armor: IncludeDLCArmor
+    include_weapon_variants: IncludeWeaponVariants
     
     # Item & Location
     exclude_locations: BloodborneExcludeLocations
