@@ -97,6 +97,7 @@ class BloodborneWorld(World):
             "Central Yharnam",
             "Old Yharnam",
             "Cathedral Ward",
+            "Cathedral Ward 2" #areas accessible after receiving Hunter Chief Emblem
             "Upper Cathedral Ward",
             "Hemwick Charnel Lane",
             "Cainhurst Castle",
@@ -133,8 +134,10 @@ class BloodborneWorld(World):
         create_connection("Central Yharnam", "Hunter's Dream")
         create_connection("Central Yharnam", "Cathedral Ward")
 
-        create_connection("Cathedral Ward", "Forbidden Woods")
+        create_connection("Cathedral Ward", "Cathedral Ward 2")
         create_connection("Cathedral Ward", "Abandoned Old Workshop")
+        #Check all these, may need to be changed to Cathedral Ward 2
+        create_connection("Cathedral Ward", "Forbidden Woods")
         create_connection("Cathedral Ward", "Hemwick Charnel Lane")
         
         create_connection("Hemwick Charnel Lane", "Cainhurst Castle")
